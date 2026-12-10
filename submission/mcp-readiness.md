@@ -10,7 +10,7 @@
 
 | Mode | Auth |
 |------|------|
-| Hosted Streamable HTTP | OAuth 2.1 (authorization code + PKCE) against AudioDN account. Legacy API Access key via `Authorization: Bearer` / `X-ADN-API-Key` still works. Unauthenticated `/mcp` → 401 + protected-resource metadata. Full live tools including deletes when authenticated. |
+| Hosted Streamable HTTP | OAuth 2.1 (authorization code + PKCE) against AudioDN account. Knowledge tools and `adn_build_player_embed` work without an account; live tools return 401 so the client starts OAuth. Pasted API Access keys are rejected. Full live tools including deletes when authenticated (`dry_run` supported). |
 | Local stdio `npx -y @audiodn/mcp` | Knowledge tools without key; `ADN_API_KEY` enables live tools including deletes. |
 
 ## Annotation status

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- Hosted MCP guidance is OAuth-first. Pasted API Access keys are rejected on
+  the hosted endpoint; `ADN_API_KEY` is the local stdio path.
+- Store-audio workflow covers the default Library, `PUT_AUDIO_BYTES`,
+  `idempotency_key`, and `adn_wait_for_processing`.
+- Webhook reference includes the organization webhook API and MCP tools.
+- Account links use `https://account.audiodelivery.net`.
+- `known-endpoints.json` matches OpenAPI 1.5.0. The validator no longer warns
+  on the canonical docs host.
+
 ## 1.1.1
 
 - Player attribute preferred name is `outputs` (`output-indexes` and `variants`

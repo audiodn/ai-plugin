@@ -79,9 +79,17 @@ describe('validate-audiodn-project: existing rules still hold', () => {
 
     const known = validateProject({
       'server/api.js':
-        "await fetch('https://api.audiodelivery.net/v1/upload_session', { method: 'POST' });\n",
+        "await fetch('https://api.audiodelivery.net/v1/upload_session', { method: 'POST' });\nawait fetch('https://api.audiodelivery.net/v1/organization/{organization_id}/webhooks');\nawait fetch('https://api.audiodelivery.net/v1/track/{track_id}/processing');\n",
     });
     assert.ok(!rules(known).includes('invented-endpoint'));
+  });
+
+  it('does not warn on the canonical docs host', () => {
+    const res = validateProject({
+      'server/api.js':
+        "const docs = 'https://audiodeliverynetwork.com/docs/integration';\n",
+    });
+    assert.ok(!rules(res).includes('obsolete-doc-url'));
   });
 
   it('reports a clean project with no errors', () => {

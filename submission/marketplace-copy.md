@@ -12,7 +12,7 @@ A hosted place for agents to store, play, and preview audio — plus the APIs to
 
 ## Long description
 
-AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin teaches coding agents the correct security boundaries and API sequences, and wires the hosted AudioDN MCP server (docs without a key; live store/play tools after you paste an API Access key).
+AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin teaches coding agents the correct security boundaries and API sequences, and wires the hosted AudioDN MCP server (knowledge tools without an account; live store/play tools after OAuth account login; pasted API Access keys are rejected).
 
 It is the AudioDN plugin for AI coding tools — not a separate product. Use it with Cursor, Claude Code, or OpenAI/Codex when building music, podcast, voice, or UGC audio features without reinventing S3, queues, and FFmpeg pipelines.
 
@@ -24,7 +24,7 @@ A hosted place for agents to store, play, and preview audio — plus the APIs to
 
 ## Long description
 
-AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin teaches coding agents the correct security boundaries and API sequences, and wires the hosted AudioDN MCP server (docs without a key; live store/play tools after you paste an API Access key).
+AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin teaches coding agents the correct security boundaries and API sequences, and wires the hosted AudioDN MCP server (knowledge tools without an account; live store/play tools after OAuth account login; pasted API Access keys are rejected).
 
 It is the AudioDN plugin for AI coding tools — not a separate product. Use it with Cursor, Claude Code, or OpenAI/Codex when building music, podcast, voice, or UGC audio features without reinventing S3, queues, and FFmpeg pipelines.
 

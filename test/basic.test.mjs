@@ -81,7 +81,10 @@ describe('ai-plugin', () => {
     assert.ok(existsSync(cmd), cmd);
     const skill = readFileSync(join(ROOT, 'src', 'skills', 'audiodn', 'SKILL.md'), 'utf8');
     assert.ok(skill.includes('hosted place to keep audio'));
-    assert.ok(skill.includes('Plugins → AudioDN → Configure'));
+    assert.ok(skill.includes('OAuth account login'));
+    assert.ok(skill.includes('rejects a pasted'));
+    assert.ok(!skill.includes('legacy API Access Bearer still works'));
+    assert.ok(!skill.includes('Delete tools are never exposed'));
     assert.ok(existsSync(join(ROOT, 'dist', 'cursor', 'commands', 'store-agent-audio.md')));
   });
 

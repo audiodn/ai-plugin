@@ -11,13 +11,17 @@ an upload UI.
 
 ## Before doing anything
 
-1. Confirm an **API Access** key is configured in the host (Cursor: **Plugins →
-   AudioDN → Configure** → `ADN_API_KEY`). Do not write the key into the repo.
-   Knowledge MCP tools work without it; storing and playback need the key so live
-   tools appear (`adn_list_collections`, `adn_create_upload_session`, …).
+1. On the hosted endpoint, call `adn_sign_in` or a live tool so the client
+   opens account.audiodelivery.net and completes OAuth. Do not paste an API
+   Access key — the hosted endpoint rejects it. Local stdio
+   (`npx -y @audiodn/mcp`) is the path that uses `ADN_API_KEY`. Do not write
+   the key into the repo. Knowledge tools work without an account; storing and
+   playback need the OAuth session (or local `ADN_API_KEY`) so live tools run
+   (`adn_list_collections`, `adn_create_upload_session`, …).
 2. Locate the audio files on disk (path, filename, MIME/extension).
 3. Reuse an existing collection if the user has one; otherwise create one
-   (for example “Cursor agent audio”). Persist `collection_id`.
+   (for example “Cursor agent audio”), or omit `collection_id` to use the
+   default Library. Persist `collection_id`.
 
 ## Store each file
 
@@ -26,9 +30,13 @@ Follow `skills/audiodn/references/upload-flow.md`:
 1. `adn_create_upload_session` (or `POST /v1/upload_session`) with `collection_id`.
 2. For **each** file, `adn_create_track_in_upload_session` (or
    `POST /v1/upload/{upload_session_id}/track`) with `file_name`.
-3. PUT the bytes to `track_upload.upload_url` (method is PUT). Do not store that URL.
-4. Persist `track_id`. Poll `adn_get_track` until `track.track_status_id` is
-   `ready` (or report a terminal error). Do not play before readiness.
+3. PUT the bytes to `track_upload.upload_url` (method is PUT). The file is not
+   stored until that PUT succeeds. The create response is `action_required` /
+   `PUT_AUDIO_BYTES` until then. Do not store that URL. Pass `idempotency_key`
+   when retrying a create after a lost response.
+4. Persist `track_id`. Wait with `adn_wait_for_processing` until
+   `track.track_status_id` is `ready` (or report a terminal error). Do not play
+   before readiness.
 
 Creating an upload session does not itself return the final upload URL for each
 track. Each track requires its own track-creation request.

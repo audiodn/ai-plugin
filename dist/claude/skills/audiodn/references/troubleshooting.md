@@ -18,7 +18,7 @@
 ## Security reminders
 
 - Do not log Authorization headers or API keys.
-- Confirm with the user before calling destructive MCP delete tools (`destructiveHint: true`).
+- Confirm with the user before a real MCP delete. Deletes support `dry_run=true`.
 - Prefer env vars / platform secret stores for all secrets.
 
 ## Validator
@@ -31,6 +31,6 @@ Configure ignores with `.audiodn-validate.json` or `audiodn-validate-ignore` on 
 
 ## MCP
 
-- Hosted: `https://mcp.audiodelivery.net/mcp` — OAuth account login (no pasted key); legacy API Access Bearer still works
+- Hosted: `https://mcp.audiodelivery.net/mcp` — OAuth account login. Knowledge tools work without an account. Live tools require OAuth. Pasted API Access keys are rejected.
 - Local: `npx -y @audiodn/mcp` with `ADN_API_KEY` (knowledge tools work without a key)
 - Registry: `net.audiodelivery/mcp`

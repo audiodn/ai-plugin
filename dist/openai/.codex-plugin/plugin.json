@@ -1,6 +1,6 @@
 {
   "name": "audiodn",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Hosted audio library for coding agents: store, play, and preview audio, plus AudioDN MCP and integration skills.",
   "author": {
     "name": "Audio Delivery Network",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "AudioDN",
     "shortDescription": "A hosted place for agents to store, play, and preview audio — plus the APIs to put it in your app.",
-    "longDescription": "AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin wires the hosted AudioDN MCP (docs without a key; live catalog/upload/playback tools after you paste an API Access key), teaches the correct security boundaries and API sequence (upload session → per-track create → processing readiness → play session or signed delivery), and is the AudioDN plugin for AI coding tools, not a separate product.",
+    "longDescription": "AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin wires the hosted AudioDN MCP (knowledge tools without an account; live catalog/upload/playback tools after OAuth account login; pasted API Access keys are rejected), teaches the correct security boundaries and API sequence (upload session → per-track create → processing readiness → play session or signed delivery), and is the AudioDN plugin for AI coding tools, not a separate product.",
     "developerName": "Audio Delivery Network",
     "category": "Developer Tools",
     "capabilities": [

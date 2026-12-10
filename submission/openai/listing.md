@@ -43,7 +43,7 @@ https://mcp.audiodelivery.net/mcp
 
 ## Authentication description
 
-The hosted MCP server uses OAuth 2.1 (authorization code + PKCE) so the client signs in with the user’s AudioDN account. Authenticated sessions expose the full live API tool set, including destructive deletes (clients should confirm before calling them). A legacy API Access key as `Authorization: Bearer <key>` still works for existing configs. Keys must never be embedded in the plugin bundle.
+The hosted MCP server uses OAuth 2.1 (authorization code + PKCE) so the client signs in with the user’s AudioDN account. Authenticated sessions expose the full live API tool set, including destructive deletes (clients should confirm before calling them). Pasted API Access keys are rejected on the hosted endpoint. Keys must never be embedded in the plugin bundle.
 
 ## Data-handling explanation
 

@@ -15,7 +15,7 @@ S3/FFmpeg pipeline.
 - Teaches the secure store sequence (session → **per-track** create → PUT → readiness → play/preview)
 - Packages an `audiodn` skill with on-demand references
 - Workflows: store agent audio, add upload, add playback, build an audio site, audit an integration
-- Wires the hosted AudioDN MCP server (docs with no key; live catalog/store/play after you paste an API Access key)
+- Wires the hosted AudioDN MCP server (knowledge tools with no account; live catalog/store/play after OAuth; pasted API keys are rejected)
 - Ships deterministic platform bundles under `dist/` for marketplace review
 
 ## How it differs from related packages
@@ -64,13 +64,14 @@ ln -sfn "$(pwd)/dist/cursor" ~/.cursor/plugins/local/audiodn
 
 Then **Developer: Reload Window**.
 
-2. **Plugins → AudioDN → Configure.** Paste a server-side **API Access** key from
-   [account.audiodeliverynetwork.com](https://account.audiodeliverynetwork.com)
-   (Settings → API Keys). The field is `ADN_API_KEY`. Leave it empty if you only
-   want docs/knowledge tools.
+2. Connect the hosted MCP URL with no API key. When a live tool needs the
+   account, the client opens
+   [account.audiodelivery.net](https://account.audiodelivery.net) for OAuth.
+   `ADN_API_KEY` is only for local stdio (`npx -y @audiodn/mcp`). The hosted
+   endpoint rejects a pasted key.
 
-3. After a key is set, MCP live tools can list collections, store files the
-   agent has on disk, poll readiness, and mint play sessions for preview/playback.
+3. After OAuth, MCP live tools can list collections, store files the agent has
+   on disk, wait for readiness, and mint play sessions for preview/playback.
    Put bytes with PUT to `track_upload.upload_url`; persist `track_id`, not the URL.
 
 Do not commit the key. Do not put an API Access key in browser or component code.
@@ -78,7 +79,7 @@ Do not commit the key. Do not put an API Access key in browser or component code
 ## MCP
 
 - **Default (hosted):** `https://mcp.audiodelivery.net/mcp`  
-  Knowledge tools work without a key; live API tools need a Bearer API Access key configured in the host.
+  Knowledge tools work without an account. Live API tools use OAuth. Pasted API Access keys are rejected.
 - **Registry:** `net.audiodelivery/mcp`
 - **Local:** `npx -y @audiodn/mcp` with `ADN_API_KEY`
 

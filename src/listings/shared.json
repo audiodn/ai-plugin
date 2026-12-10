@@ -14,7 +14,7 @@
   "logoWide": "assets/logo.png",
   "shortDescription": "A hosted place for agents to store, play, and preview audio — plus the APIs to put it in your app.",
   "description": "AudioDN is a hosted audio library for coding agents: store files you generate or find, then play, preview, and deliver them. The plugin also teaches secure upload, transcoding, and playback so you do not invent S3/FFmpeg pipelines or leak API keys.",
-  "longDescription": "AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin wires the hosted AudioDN MCP (docs without a key; live catalog/upload/playback tools after you paste an API Access key), teaches the correct security boundaries and API sequence (upload session → per-track create → processing readiness → play session or signed delivery), and is the AudioDN plugin for AI coding tools, not a separate product.",
+  "longDescription": "AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin wires the hosted AudioDN MCP (knowledge tools without an account; live catalog/upload/playback tools after OAuth account login; pasted API Access keys are rejected), teaches the correct security boundaries and API sequence (upload session → per-track create → processing readiness → play session or signed delivery), and is the AudioDN plugin for AI coding tools, not a separate product.",
   "brandColor": "#2F654C",
   "primaryColor": "#2F654C",
   "pluginVariables": {
@@ -23,7 +23,7 @@
       "ADN_API_KEY": {
         "type": "string",
         "title": "AudioDN API Access key",
-        "description": "Optional. Mint a server-side API Access key at https://account.audiodeliverynetwork.com (Settings → API Keys). Knowledge tools work without it. Set this to list collections, store audio from the agent, mint play sessions, and preview tracks. Never put this key in client or component code."
+        "description": "Optional, for local stdio only (npx -y @audiodn/mcp). The hosted endpoint uses OAuth and rejects a pasted key. Mint a server-side API Access key at https://account.audiodelivery.net (Settings → API Keys). Never put this key in client or component code."
       }
     }
   },
@@ -63,6 +63,6 @@
     "privacy": "https://audiodeliverynetwork.com/privacy",
     "terms": "https://audiodeliverynetwork.com/terms",
     "support": "https://audiodeliverynetwork.com/for-ai-agents/",
-    "account": "https://account.audiodeliverynetwork.com"
+    "account": "https://account.audiodelivery.net"
   }
 }

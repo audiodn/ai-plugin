@@ -15,4 +15,4 @@ When storing, playing, previewing, or integrating AudioDN:
 - Wait for processing readiness before playback or preview. Inline share path is `GET /v1/stream/{track_id}/{share_key}`.
 - Do not claim LUFS/loudness normalization; use format standardization / transcoding language.
 - Do not log Authorization headers or API keys.
-- Prefer the `audiodn` skill and hosted MCP knowledge tools over inventing API shapes. Live store/play tools need `ADN_API_KEY` configured on the plugin.
+- Prefer the `audiodn` skill and hosted MCP over inventing API shapes. Live store/play tools on the hosted endpoint use OAuth account login (pasted API keys are rejected). Local stdio uses `ADN_API_KEY`.
