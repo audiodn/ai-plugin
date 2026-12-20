@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.3.0
+
+- Skill aligned with MCP 0.10.0 and OpenAPI 1.6.0. New references:
+  `mcp.md` (OAuth/trial setup, intent → tool map, other languages, reporting,
+  billing return URLs), `gated-playback.md` (preview for everyone, full after
+  purchase; `adn_setup_gated_playback` and REST), `transcription.md`.
+- `processing-and-variants.md` is now `processing-and-outputs.md`: org presets
+  with `apply_to_existing`, real `apply_category` ids, track `transcribe`
+  outputs.
+- Client keys use `output_indexes` and `is_downloadable`; play sessions use
+  `output_indexes`; player uses `outputs="hq,lq"`. Client keys can only create
+  play/upload sessions. Web components reference covers the embed builders,
+  `locale`, events, and the key `--adn-*` theming variables.
+- `GET /v1/track` (org-wide list/search) in the catalog reference;
+  `known-endpoints.json` stamped 1.6.0.
+- Evaluations cover hosted OAuth, gated playback, transcription, usage
+  reports, theming, and a non-English prompt.
+- `validate:mcp` audits every `mcp/src/tools/*.ts` file (74 tools at 0.10.0);
+  `validate:openapi` checks the canonical output-preset, usage, webhook, and
+  billing paths. Stamps record relative source paths only.
+
 ## 1.2.0
 
 - Hosted MCP guidance is OAuth-first. Pasted API Access keys are rejected on

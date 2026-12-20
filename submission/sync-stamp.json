@@ -1,6 +1,6 @@
 {
-  "retrievedAt": "2026-12-20T17:08:39.533Z",
+  "retrievedAt": "2026-12-20T17:26:56.940Z",
   "mode": "local",
-  "openapiSource": "/Volumes/DEV/audiodn/audiodn-mono/www/public/openapi.json",
+  "openapiSource": "../audiodn-mono/www/public/openapi.json",
   "openapiVersion": "1.6.0"
 }

@@ -9,7 +9,7 @@
  * Produces a reviewable report under sync-review/ (gitignored).
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +42,7 @@ const report = {
 };
 
 for (const [k, p] of Object.entries(siblings)) {
-  report.siblings[k] = { path: p, present: existsSync(p) };
+  report.siblings[k] = { path: relative(ROOT, p), present: existsSync(p) };
 }
 
 mkdirSync(join(ROOT, 'sync-review'), { recursive: true });
@@ -82,7 +82,7 @@ const missingInKnown = openapiPaths.filter((p) => !knownPaths.includes(p));
 const extraInKnown = knownPaths.filter((p) => !openapiPaths.includes(p));
 
 report.openapi = {
-  source: openapiSource,
+  source: /^https?:/.test(openapiSource) ? openapiSource : relative(ROOT, openapiSource),
   version: spec.info?.version,
   missingInKnown,
   extraInKnown,
@@ -98,7 +98,8 @@ if (writeStamp) {
       {
         retrievedAt: report.generatedAt,
         mode: report.mode,
-        openapiSource,
+        // Relative, so no machine-specific absolute path is committed.
+        openapiSource: /^https?:/.test(openapiSource) ? openapiSource : relative(ROOT, openapiSource),
         openapiVersion: spec.info?.version,
       },
       null,

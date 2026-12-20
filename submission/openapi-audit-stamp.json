@@ -1,6 +1,6 @@
 {
-  "retrievedAt": "2026-12-20T17:08:35.774Z",
-  "source": "/Volumes/DEV/audiodn/audiodn-mono/www/public/openapi.json",
+  "retrievedAt": "2026-12-20T17:27:59.139Z",
+  "source": "../audiodn-mono/www/public/openapi.json",
   "openapiVersion": "1.6.0",
   "title": "AudioDN API"
 }

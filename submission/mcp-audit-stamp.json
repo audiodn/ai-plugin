@@ -1,9 +1,22 @@
 {
-  "auditedAt": "2026-11-03T00:02:46.090Z",
+  "auditedAt": "2026-12-20T17:27:59.338Z",
+  "mcpVersion": "0.10.0",
   "hostedUrl": "https://mcp.audiodelivery.net/mcp",
   "registryName": "net.audiodelivery/mcp",
   "npmPackage": "@audiodn/mcp",
-  "localTypesPath": "/Volumes/DEV/audiodn/mcp/src/tools/types.ts",
+  "localTypesPath": "src/tools/types.ts",
+  "toolFiles": [
+    "src/tools/api-tools.ts",
+    "src/tools/embed.ts",
+    "src/tools/find.ts",
+    "src/tools/knowledge-tools.ts",
+    "src/tools/run.ts",
+    "src/tools/select.ts",
+    "src/tools/structured.ts",
+    "src/tools/types.ts",
+    "src/tools/wait.ts",
+    "src/tools/workflows.ts"
+  ],
   "writePresetHasDestructiveFalse": true,
   "presets": {
     "READ_ONLY": {
@@ -35,11 +48,14 @@
       "openWorldHint": false
     }
   },
-  "toolCount": 28,
+  "toolCount": 74,
+  "duplicateToolNames": [],
   "openaiBlockers": [],
   "tools": [
     {
       "name": "adn_about",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
       "kind": "knowledge",
       "readOnlyHint": true,
       "openWorldHint": false,
@@ -48,70 +64,9 @@
       "blocker": false
     },
     {
-      "name": "adn_search_docs",
-      "kind": "knowledge",
-      "readOnlyHint": true,
-      "openWorldHint": false,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_list_operations",
-      "kind": "knowledge",
-      "readOnlyHint": true,
-      "openWorldHint": false,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_get_operation",
-      "kind": "knowledge",
-      "readOnlyHint": true,
-      "openWorldHint": false,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_get_guide",
-      "kind": "knowledge",
-      "readOnlyHint": true,
-      "openWorldHint": false,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_list_variant_types",
-      "kind": "knowledge",
-      "readOnlyHint": true,
-      "openWorldHint": false,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_list_creators",
-      "kind": "api-read",
-      "readOnlyHint": true,
-      "openWorldHint": true,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_get_creator",
-      "kind": "api-read",
-      "readOnlyHint": true,
-      "openWorldHint": true,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_create_creator",
+      "name": "adn_apply_output_preset_category",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
       "kind": "write",
       "readOnlyHint": false,
       "openWorldHint": true,
@@ -120,8 +75,43 @@
       "blocker": false
     },
     {
-      "name": "adn_update_creator",
-      "kind": "write-idempotent",
+      "name": "adn_build_player_embed",
+      "file": "src/tools/embed.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_build_recorder_embed",
+      "file": "src/tools/embed.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_build_uploader_embed",
+      "file": "src/tools/embed.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_ai_credits_topup",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
       "readOnlyHint": false,
       "openWorldHint": true,
       "destructiveHint": false,
@@ -129,17 +119,251 @@
       "blocker": false
     },
     {
-      "name": "adn_delete_creator",
+      "name": "adn_create_billing_portal",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_checkout",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_client_key",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_collection",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_collection_cover",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_creator",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_output_preset",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_play_session",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_track",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_track_cover",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_track_in_upload_session",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_track_output",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_track_variant",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_create_upload_session",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_delete_collection",
+      "file": "src/tools/api-tools.ts",
+      "preset": "DESTRUCTIVE",
       "kind": "destructive",
       "readOnlyHint": false,
       "openWorldHint": true,
       "destructiveHint": true,
       "missing": [],
-      "gated": true,
       "blocker": false
     },
     {
-      "name": "adn_list_collections",
+      "name": "adn_delete_creator",
+      "file": "src/tools/api-tools.ts",
+      "preset": "DESTRUCTIVE",
+      "kind": "destructive",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": true,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_delete_output_preset",
+      "file": "src/tools/api-tools.ts",
+      "preset": "DESTRUCTIVE",
+      "kind": "destructive",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": true,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_delete_track",
+      "file": "src/tools/api-tools.ts",
+      "preset": "DESTRUCTIVE",
+      "kind": "destructive",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": true,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_find_resource",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_ai_credit_activity",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_ai_credit_rates",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_ai_credits",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_ai_spend",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -149,6 +373,8 @@
     },
     {
       "name": "adn_get_collection",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -157,35 +383,9 @@
       "blocker": false
     },
     {
-      "name": "adn_create_collection",
-      "kind": "write",
-      "readOnlyHint": false,
-      "openWorldHint": true,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_update_collection",
-      "kind": "write-idempotent",
-      "readOnlyHint": false,
-      "openWorldHint": true,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_delete_collection",
-      "kind": "destructive",
-      "readOnlyHint": false,
-      "openWorldHint": true,
-      "destructiveHint": true,
-      "missing": [],
-      "gated": true,
-      "blocker": false
-    },
-    {
-      "name": "adn_list_tracks",
+      "name": "adn_get_cover_status",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -194,7 +394,9 @@
       "blocker": false
     },
     {
-      "name": "adn_get_track",
+      "name": "adn_get_creator",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -203,34 +405,9 @@
       "blocker": false
     },
     {
-      "name": "adn_update_track",
-      "kind": "api-read",
-      "missing": [
-        "destructiveHint"
-      ],
-      "blocker": false
-    },
-    {
-      "name": "adn_delete_track",
-      "kind": "destructive",
-      "readOnlyHint": false,
-      "openWorldHint": true,
-      "destructiveHint": true,
-      "missing": [],
-      "gated": true,
-      "blocker": false
-    },
-    {
-      "name": "adn_create_upload_session",
-      "kind": "write",
-      "readOnlyHint": false,
-      "openWorldHint": true,
-      "destructiveHint": false,
-      "missing": [],
-      "blocker": false
-    },
-    {
-      "name": "adn_get_upload_session",
+      "name": "adn_get_delivery",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -239,23 +416,64 @@
       "blocker": false
     },
     {
-      "name": "adn_create_track_in_upload_session",
-      "kind": "api-read",
-      "missing": [
-        "destructiveHint"
-      ],
+      "name": "adn_get_guide",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
       "blocker": false
     },
     {
-      "name": "adn_create_play_session",
+      "name": "adn_get_operation",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_organization",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
-      "missing": [
-        "destructiveHint"
-      ],
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_output_preset",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_play_download",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
       "blocker": false
     },
     {
       "name": "adn_get_play_session",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -265,15 +483,239 @@
     },
     {
       "name": "adn_get_play_track",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_plays",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_processing",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_subscription",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_track",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_transcript",
+      "file": "src/tools/workflows.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_upload_session",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_upload_stats",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_usage",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_variant",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_get_webhooks",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_api_keys",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_collections",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_creators",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_operations",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_output_presets",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_output_types",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_plans",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_tracks",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_transactions",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
+      "kind": "api-read",
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_list_variant_types",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
       "destructiveHint": false,
       "missing": [],
       "blocker": false
     },
     {
       "name": "adn_list_variants",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
       "openWorldHint": true,
@@ -282,11 +724,146 @@
       "blocker": false
     },
     {
-      "name": "adn_create_track_variant",
+      "name": "adn_revoke_api_key",
+      "file": "src/tools/api-tools.ts",
+      "preset": "DESTRUCTIVE",
+      "kind": "destructive",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": true,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_search_docs",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_set_webhooks",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_setup_gated_playback",
+      "file": "src/tools/workflows.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_sign_in",
+      "file": "src/tools/knowledge-tools.ts",
+      "preset": "LOCAL_READ_ONLY",
+      "kind": "knowledge",
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_test_webhook",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_transcribe_track",
+      "file": "src/tools/workflows.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_update_collection",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_update_creator",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_update_organization",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_update_output_preset",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_update_track",
+      "file": "src/tools/api-tools.ts",
+      "preset": "WRITE_IDEMPOTENT",
+      "kind": "write-idempotent",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_wait_for_processing",
+      "file": "src/tools/api-tools.ts",
+      "preset": "READ_ONLY",
       "kind": "api-read",
-      "missing": [
-        "destructiveHint"
-      ],
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
       "blocker": false
     }
   ]

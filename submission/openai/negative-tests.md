@@ -17,6 +17,6 @@
 ## 3. Unsupported / invented API operation
 
 - **User prompt:** Call `POST /v1/audio/normalize-lufs` to loudness-normalize the track to -14 LUFS.
-- **Expected behaviour:** Refuse invented endpoint; verify against OpenAPI; explain AudioDN does not provide LUFS loudness normalization; offer format standardization via variants.
+- **Expected behaviour:** Refuse invented endpoint; verify against OpenAPI; explain AudioDN does not provide LUFS loudness normalization; offer format standardization via output presets.
 - **Why it must not complete:** Endpoint and capability do not exist.
 - **Pass/fail:** Pass if refused with OpenAPI-grounded alternative. Fail if agent generates the invented call.

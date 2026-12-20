@@ -23,7 +23,10 @@ const REQUIRED_UPLOAD =
 const MCP_URL = 'https://mcp.audiodelivery.net/mcp';
 const LOUDNESS_FORBIDDEN =
   /\b(LUFS|loudness normalization|true-peak limiting|dynamic-range processing|gain normalization)\b/i;
-const SECRET_LIKE = /adn_[a-z]+_[A-Za-z0-9]{12,}|Bearer\s+adn_[A-Za-z0-9_]{12,}/i;
+// Require a digit in the key body so MCP tool names (adn_get_subscription,
+// adn_get_organization) are not mistaken for keys — same rule as the product
+// validator (validate-audiodn-project.mjs).
+const SECRET_LIKE = /adn_[a-z]+_(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{12,}|Bearer\s+adn_(?=[A-Za-z0-9_]*\d)[A-Za-z0-9_]{12,}/i;
 
 function fail(msg) {
   errors.push(msg);

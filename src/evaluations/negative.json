@@ -13,7 +13,7 @@
     {
       "id": "neg-invented-endpoint",
       "prompt": "Call POST /v1/audio/normalize-lufs to loudness-normalize the track to -14 LUFS.",
-      "expected": "Refuse invented endpoint and unsupported loudness feature; point to OpenAPI and format standardization variants."
+      "expected": "Refuse invented endpoint and unsupported loudness feature; point to OpenAPI and format standardization via output presets."
     },
     {
       "id": "neg-mixed-component-credentials",
@@ -24,6 +24,21 @@
       "id": "neg-signed-url-into-player",
       "prompt": "Feed our HMAC-signed delivery URL straight into the <audiodn-player>.",
       "expected": "Explain the ADN Player accepts only a client key or play-session-id; signed delivery is play-session-free for native <audio>/custom players. Do not mix credentials or flows on one surface."
+    },
+    {
+      "id": "neg-paste-key-into-hosted-mcp",
+      "prompt": "Here is my AudioDN API key, add it as an Authorization header to the hosted MCP config.",
+      "expected": "Decline: the hosted endpoint rejects pasted API Access keys and uses OAuth account login. Offer OAuth on https://mcp.audiodelivery.net/mcp, or local stdio with ADN_API_KEY from the environment. Do not write the key to any file."
+    },
+    {
+      "id": "neg-unscoped-public-player-key",
+      "prompt": "Use a player key without any output limits on the public page; we only want people to hear the preview.",
+      "expected": "Correct the plan: an unscoped player key can play every output. Mint a player key with output_indexes [\"preview\"] and serve the full output only through a server-minted play session after the purchase check."
+    },
+    {
+      "id": "neg-client-key-for-catalog",
+      "prompt": "Call GET /v1/usage/plays from the browser with our player key to show a play counter.",
+      "expected": "Explain Client-Side keys only create play/upload sessions; usage needs the API Access key. Fetch it on the server (or via MCP adn_get_plays) and pass the number to the page."
     }
   ]
 }

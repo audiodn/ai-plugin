@@ -5,7 +5,7 @@
  * Standalone: https://audiodelivery.net/openapi.json
  */
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,10 +20,31 @@ const DOCUMENTED = [
   { method: 'get', path: '/v1/play/{play_session_id}/{play_track_id}' },
   { method: 'get', path: '/v1/play/{play_session_id}/{play_track_id}/{variant_index}/download' },
   { method: 'post', path: '/v1/api_key' },
+  { method: 'get', path: '/v1/track' },
+  { method: 'get', path: '/v1/track/{track_id}/processing' },
+  { method: 'get', path: '/v1/output_preset' },
+  { method: 'post', path: '/v1/output_preset' },
+  { method: 'get', path: '/v1/output_preset/{output_preset_id}' },
+  { method: 'post', path: '/v1/output_preset/apply_category' },
+  { method: 'post', path: '/v1/track/{track_id}/output' },
+  { method: 'get', path: '/v1/stream/{track_id}/{api_key}' },
+  { method: 'put', path: '/v1/organization/{organization_id}/webhooks' },
+  { method: 'post', path: '/v1/organization/{organization_id}/webhooks/test' },
+  { method: 'get', path: '/v1/usage' },
+  { method: 'get', path: '/v1/usage/plays' },
+  { method: 'get', path: '/v1/usage/delivery' },
+  { method: 'get', path: '/v1/usage/uploads' },
+  { method: 'get', path: '/v1/usage/ai' },
+  { method: 'post', path: '/v1/subscription/checkout' },
+  { method: 'post', path: '/v1/subscription/portal' },
+  { method: 'post', path: '/v1/ai_credits/topup' },
+  // Legacy aliases the skill still names as deprecated.
   { method: 'get', path: '/v1/variant' },
   { method: 'get', path: '/v1/variant/{variant_id}' },
-  { method: 'post', path: '/v1/track/{track_id}/variant' },
 ];
+
+// Never commit a machine-specific absolute path into the stamp.
+const displaySource = (src) => (/^https?:/.test(src) ? src : relative(ROOT, src));
 
 async function loadOpenApi() {
   const localCandidates = [
@@ -68,7 +89,7 @@ for (const { method, path } of DOCUMENTED) {
 
 const meta = {
   retrievedAt: new Date().toISOString(),
-  source,
+  source: displaySource(source),
   openapiVersion: spec.info?.version || null,
   title: spec.info?.title || null,
 };
@@ -85,4 +106,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`audit-openapi: ok (${DOCUMENTED.length} operations) from ${source}`);
+console.log(`audit-openapi: ok (${DOCUMENTED.length} operations) from ${displaySource(source)}`);

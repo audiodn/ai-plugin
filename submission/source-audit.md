@@ -4,7 +4,7 @@ Last validated: 2026-07-19
 
 | Source | Claim | Kind |
 |--------|-------|------|
-| https://audiodelivery.net/openapi.json | Upload/play/variant paths and methods used in skill | API behaviour |
+| https://audiodelivery.net/openapi.json | Upload/play/output preset paths and methods used in skill | API behaviour |
 | www/public/openapi.json (local when present) | Same, for local sync | API behaviour |
 | agent-kit/assets/skill/* | Upload sequence, auth types, validator rules | Documentation guidance |
 | mcp/src/tools/types.ts + api/knowledge tools | 24 tools; WRITE missing destructiveHint false | API / MCP behaviour |

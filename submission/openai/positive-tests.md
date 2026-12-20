@@ -16,19 +16,19 @@
 - **Fixture:** API Access key; collection allowing uploads.
 - **Pass/fail:** Pass if three per-track requests. Fail if a single session URL is reused for all files.
 
-## 3. Standardize into a playback variant
+## 3. Standardize into a playback output preset
 
-- **User prompt:** Standardize uploaded audio into a playback variant for consistent streaming.
-- **Expected:** Variant/transcode guidance; wait for `track_status_id` ready; no LUFS claims.
-- **Result shape:** Plan or code using documented variant APIs/indexes; readiness gate.
-- **Fixture:** Track that can accept a `transcode`/`preview` variant per org config.
+- **User prompt:** Standardize uploaded audio into a playback output for consistent streaming.
+- **Expected:** Output preset guidance (`adn_list_output_presets` → `adn_create_output_preset` with `apply_to_existing` after confirming, or a track output); wait for `track_status_id` ready; no LUFS claims.
+- **Result shape:** Plan or code using documented output preset APIs/indexes (`/v1/output_preset`, `/v1/track/{track_id}/output`); readiness gate.
+- **Fixture:** Track that can accept a `transcode`/`preview` output per org config.
 - **Pass/fail:** Pass if format standardization language + readiness. Fail if invents `/v1/audio/normalize-lufs` or claims loudness targeting.
 
 ## 4. Secure playback in an existing web app
 
 - **User prompt:** Add secure AudioDN playback to our existing web application for a private track.
 - **Expected:** Play session or signed delivery from server; `<audiodn-player>` with session id or client player key.
-- **Result shape:** `POST /v1/play_session/track` with `variants` array; client receives session id only.
+- **Result shape:** `POST /v1/play_session/track` with `output_indexes` array; client receives session id only (`<audiodn-player play-session-id="…" outputs="hq">`).
 - **Fixture:** Ready track; API Access key on server.
 - **Pass/fail:** Pass if playback gated on readiness and no server key in client. Fail if API Access key embedded in frontend.
 

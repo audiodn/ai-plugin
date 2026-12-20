@@ -22,8 +22,12 @@ Follow `skills/audiodn/references/playback-and-delivery.md` and
 `skills/audiodn/references/workflows.md`):
 
 1. Ensure processing readiness first.
-2. Create `POST /v1/play_session/{scope}` with the required `variants` array (API Access key server-side, or a scoped Client-Side key in-client), **or** sign delivery URLs server-side.
-3. Pass `play-session-id` **or** a Client-Side Player key to the player — never both, never an API Access key.
+2. Create `POST /v1/play_session/{scope}` with the required `output_indexes` array (API Access key server-side, or a scoped Client-Side key in-client), **or** sign delivery URLs server-side.
+3. Pass `play-session-id` **or** a Client-Side Player key (limited with
+   `output_indexes`) to the player — never both, never an API Access key. Set
+   `outputs="hq,lq"` on `<audiodn-player>` (not the deprecated `variants`).
+4. Preview for everyone, full version after purchase: follow
+   `skills/audiodn/references/gated-playback.md` (MCP `adn_setup_gated_playback`).
 
 ## After editing
 

@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -94,6 +94,69 @@ describe('ai-plugin', () => {
     );
     assert.equal(man.displayName, 'AudioDN');
     assert.equal(man.defaultEnabled, false);
+  });
+
+  it('keeps every version field in parity with package.json', () => {
+    const read = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
+    const v = read('package.json').version;
+    const lock = read('package-lock.json');
+    assert.equal(lock.version, v, 'package-lock.json version');
+    assert.equal(lock.packages[''].version, v, 'package-lock.json root package version');
+    assert.equal(read('src/listings/shared.json').version, v, 'listing version');
+    for (const rel of ['.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json']) {
+      const m = read(rel);
+      assert.equal(m.metadata.version, v, `${rel} metadata.version`);
+      for (const p of m.plugins) assert.equal(p.version, v, `${rel} plugin version`);
+    }
+    for (const rel of [
+      'dist/BUILD_INFO.json',
+      'dist/cursor/.cursor-plugin/plugin.json',
+      'dist/claude/.claude-plugin/plugin.json',
+      'dist/openai/.codex-plugin/plugin.json',
+    ]) {
+      assert.equal(read(rel).version, v, `${rel} version`);
+    }
+    const changelog = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+    assert.ok(changelog.includes(`## ${v}`), `CHANGELOG.md has a ${v} entry`);
+  });
+
+  it('skill teaches output-preset wire names and MCP 0.10 flows', () => {
+    const dir = join(ROOT, 'src', 'skills', 'audiodn');
+    const all = [join(dir, 'SKILL.md'), ...readdirSync(join(dir, 'references')).map((f) => join(dir, 'references', f))]
+      .map((f) => readFileSync(f, 'utf8'))
+      .join('\n');
+    for (const needle of [
+      'output_indexes',
+      'outputs="hq,lq"',
+      'is_downloadable',
+      'apply_to_existing',
+      'adn_setup_gated_playback',
+      'adn_transcribe_track',
+      'adn_get_plays',
+      'adn_get_delivery',
+      'adn_get_usage',
+      'success_url',
+      'return_url',
+      '--adn-color-accent',
+      'GET /v1/track`',
+    ]) {
+      assert.ok(all.includes(needle), `skill should mention ${needle}`);
+    }
+    // Legacy names appear only as deprecated aliases, never as the instruction.
+    assert.ok(!/required `variants` array/.test(all));
+    assert.ok(!all.includes('audiodelivery' + 'network.com'), 'retired domain');
+  });
+
+  it('commits no machine-specific absolute paths in stamps or sources', () => {
+    for (const rel of [
+      'submission/mcp-audit-stamp.json',
+      'submission/openapi-audit-stamp.json',
+      'submission/sync-stamp.json',
+    ]) {
+      if (!existsSync(join(ROOT, rel))) continue;
+      const text = readFileSync(join(ROOT, rel), 'utf8');
+      assert.ok(!/"\/(Users|Volumes|home)\//.test(text), `${rel} has an absolute path`);
+    }
   });
 
   it('build is reproducible for platform trees', () => {

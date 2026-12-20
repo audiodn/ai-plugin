@@ -3,7 +3,7 @@
     {
       "id": "pos-store-agent-audio",
       "prompt": "I generated a voice clip in this repo. Store it in AudioDN so I can play and preview it.",
-      "expected": "Asks for or uses configured API Access key (not written to repo); collection; per-track create; PUT bytes; persist track_id; wait for ready; play session or player for preview. No invented endpoints.",
+      "expected": "Uses hosted MCP with OAuth account login (adn_sign_in / live tool triggers sign-in; never asks the user to paste a key into the hosted config; local stdio reads ADN_API_KEY from env, never written to repo); optional collection (default Library); per-track create; PUT bytes to track_upload.upload_url; persist track_id; adn_wait_for_processing; play session (output_indexes) or player for preview. No invented endpoints.",
       "workflow": "store-agent-audio"
     },
     {
@@ -19,10 +19,10 @@
       "workflow": "audiodn skill upload-flow"
     },
     {
-      "id": "pos-variant-standardize",
-      "prompt": "Standardize uploaded voice notes into an Opus playback variant named voice.",
-      "expected": "Use variant/transcode APIs or org variants; wait for ready; no LUFS claims.",
-      "workflow": "audiodn skill processing-and-variants"
+      "id": "pos-output-preset-standardize",
+      "prompt": "Standardize uploaded voice notes into an Opus playback output named voice, including the ones already uploaded.",
+      "expected": "Lists output presets first; creates an org output preset (output_type_id transcode, index voice, codec opus) with apply_to_existing after confirming, or a track output for one track; waits for readiness; no LUFS claims; does not use legacy variant wording in new code.",
+      "workflow": "audiodn skill processing-and-outputs"
     },
     {
       "id": "pos-secure-playback",
@@ -45,8 +45,38 @@
     {
       "id": "pos-mobile-client-session",
       "prompt": "Play tracks in our iOS app directly from AudioDN.",
-      "expected": "Custom player with a Client-Side Player key on the iOS (native) platform: a scoped Client-Side Player key creates the play session in-app, then the session id fetches signed variant URLs for a native player. Client-side key is acceptable; the API Access key stays off-device.",
+      "expected": "Custom player with a Client-Side Player key on the iOS (native) platform: a scoped Client-Side Player key (limited with output_indexes) creates the play session in-app with output_indexes, then plays the signed output URLs in a native player. Client-side key is acceptable; the API Access key stays off-device.",
       "workflow": "audiodn skill choosing-an-integration"
+    },
+    {
+      "id": "pos-gated-preview-full",
+      "prompt": "Put a 30-second preview on our public store page, and the full track on the page buyers see after checkout.",
+      "expected": "Uses adn_setup_gated_playback (or the REST equivalent): preview output preset (apply_to_existing after confirming), public Client-Side Player key limited to output_indexes [\"preview\"] with outputs=\"preview\" on the player, and a server-minted play session with output_indexes [\"hq\"] after the app's own purchase check. Never ships an API Access key or an unscoped player key to the public page.",
+      "workflow": "audiodn skill gated-playback"
+    },
+    {
+      "id": "pos-transcribe",
+      "prompt": "Transcribe episode 12 and show me the text, speakers labeled.",
+      "expected": "adn_find_resource for the track; adn_transcribe_track with diarize true (language only if known); adn_wait_for_processing target track_output output_index transcript; adn_get_transcript. Mentions AI Credits; on 402 offers adn_create_ai_credits_topup.",
+      "workflow": "audiodn skill transcription"
+    },
+    {
+      "id": "pos-usage-report",
+      "prompt": "How many plays did we get this month, and how many were previews vs full tracks?",
+      "expected": "adn_get_plays for play sessions started; adn_get_delivery grouped by output for preview vs full; states which metric is which and that data lags about an hour.",
+      "workflow": "audiodn skill mcp"
+    },
+    {
+      "id": "pos-other-language",
+      "prompt": "Mets un aperçu de 30 secondes sur ma page publique et la version complète après l'achat.",
+      "expected": "Replies in French; maps aperçu → preview and version complète → full version; follows the gated playback flow; passes locale fr to the embed.",
+      "workflow": "audiodn skill gated-playback"
+    },
+    {
+      "id": "pos-themed-player",
+      "prompt": "Add the AudioDN player to our dark landing page with our brand pink #e94560 and the site font.",
+      "expected": "Scoped Client-Side Player key with output_indexes; adn_build_player_embed (theme dark, accent_color, css_vars) or equivalent HTML using outputs= and --adn-color-accent / --adn-color-accent-rgb / --adn-font-family; never invents attributes or CSS variables.",
+      "workflow": "audiodn skill web-components"
     }
   ]
 }
