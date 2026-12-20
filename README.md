@@ -54,27 +54,35 @@ Creating an upload session does not itself return the final upload URL for each 
 - Do not log Authorization headers or API keys
 - Verify unfamiliar calls against [OpenAPI](https://audiodelivery.net/openapi.json)
 
-## Install on Cursor
+## Install
 
-1. Install the plugin (Marketplace when listed, or local):
+| Platform | Install |
+|----------|---------|
+| Claude Code | `/plugin install audiodn --marketplace audiodn/ai-plugin` (2.1.275+), or `/plugin marketplace add audiodn/ai-plugin` then `/plugin install audiodn@audiodn-ai-plugin`. Installs disabled (it connects a remote MCP server); enable it in `/plugin`. |
+| OpenAI Codex | `codex plugin marketplace add audiodn/ai-plugin`, then `/plugins` in `codex` and install AudioDN (CLI 0.125.0+). |
+| Cursor | Cursor Marketplace once listed, or clone and `ln -sfn "$(pwd)/dist/cursor" ~/.cursor/plugins/local/audiodn`, then **Developer: Reload Window**. |
 
-```bash
-ln -sfn "$(pwd)/dist/cursor" ~/.cursor/plugins/local/audiodn
-```
+The plugin connects the hosted MCP URL with no API key. The first live tool
+opens [account.audiodelivery.net](https://account.audiodelivery.net) for OAuth
+(sign in or start a trial, pick an organization, Allow). `ADN_API_KEY` is only
+for local stdio (`npx -y @audiodn/mcp`); the hosted endpoint rejects a pasted
+key. Never put an API Access key in browser or component code.
 
-Then **Developer: Reload Window**.
+## Workflows
 
-2. Connect the hosted MCP URL with no API key. When a live tool needs the
-   account, the client opens
-   [account.audiodelivery.net](https://account.audiodelivery.net) for OAuth.
-   `ADN_API_KEY` is only for local stdio (`npx -y @audiodn/mcp`). The hosted
-   endpoint rejects a pasted key.
+Slash commands on Claude Code and Cursor (`/audiodn:<name>`); on Codex, ask in
+plain language and the skill follows the same steps.
 
-3. After OAuth, MCP live tools can list collections, store files the agent has
-   on disk, wait for readiness, and mint play sessions for preview/playback.
-   Put bytes with PUT to `track_upload.upload_url`; persist `track_id`, not the URL.
-
-Do not commit the key. Do not put an API Access key in browser or component code.
+| Workflow | What it does |
+|----------|--------------|
+| `store-agent-audio` | Keep audio the agent generated or found, then play or preview it |
+| `add-audio-upload` | Secure upload flow (component or custom) |
+| `add-audio-playback` | Playback, previews, or signed delivery |
+| `add-gated-previews` | Preview for everyone, full track after login or purchase |
+| `transcribe-audio` | Transcripts and timed captions (AI Credits) |
+| `set-up-output-presets` | Formats, quality levels, and previews for every track |
+| `build-audio-site` | A full upload-to-playback audio site |
+| `audit-audiodn-integration` | Find key leaks, missing per-track uploads, wrong hosts |
 
 ## MCP
 
@@ -94,19 +102,20 @@ npm test
 
 ### Cursor
 
-The local symlink in **Install on Cursor** is enough. Reload the window after
-rebuilds so `displayName`, logo, and `ADN_API_KEY` pick up.
+The local symlink in **Install** is enough. Reload the window after rebuilds so
+`displayName` and the logo pick up.
 
 ### Claude Code
 
 ```bash
-claude plugin validate ./dist/claude --strict   # if CLI installed
+claude plugin validate ./dist/claude --strict   # manifest + plugin directory checks
+claude plugin validate .                         # marketplace.json
 claude --plugin-dir ./dist/claude
 ```
 
 ### OpenAI / Codex
 
-Use `.agents/plugins/marketplace.json` (points at `./dist/openai`) with the ChatGPT desktop / Codex local marketplace flow.
+`codex plugin marketplace add .` reads `.agents/plugins/marketplace.json` (points at `./dist/openai`); then install from `/plugins`.
 
 ## Development
 

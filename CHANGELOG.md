@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0
+
+- Three new workflows (slash commands on Claude Code and Cursor, skill sections
+  on Codex): `add-gated-previews` (preview for everyone, full after purchase),
+  `transcribe-audio` (transcripts and captions, AI Credits checks), and
+  `set-up-output-presets` (formats, quality, previews, backfill, reprocess).
+- Claude Code manifest declares `privacyPolicyUrl` and drops the unrecognized
+  `logo` field; `claude plugin validate --strict` passes clean.
+- Each platform bundle README now has install steps, the workflow list, how
+  OAuth sign-in works, and privacy/terms links. Removed the stale line saying
+  hosted live tools need a Bearer API key.
+- Platform-neutral wording: the skill and listings no longer describe
+  AudioDN as being for a "Cursor bot".
+
 ## 1.3.0
 
 - Skill aligned with MCP 0.10.0 and OpenAPI 1.6.3. New references:

@@ -56,35 +56,93 @@ function copyText(from, to) {
   writeFileSync(to, readFileSync(from));
 }
 
+const INSTALL = {
+  'Claude Code': `In Claude Code (2.1.275 or later):
+
+\`\`\`
+/plugin install audiodn --marketplace audiodn/ai-plugin
+\`\`\`
+
+Older versions: \`/plugin marketplace add audiodn/ai-plugin\`, then
+\`/plugin install audiodn@audiodn-ai-plugin\`. The plugin installs disabled
+because it connects a remote MCP server; enable it in \`/plugin\`.`,
+  Cursor: `Install **AudioDN** from the Cursor Marketplace once listed, or locally:
+
+\`\`\`bash
+git clone https://github.com/audiodn/ai-plugin
+ln -sfn "$(pwd)/ai-plugin/dist/cursor" ~/.cursor/plugins/local/audiodn
+\`\`\`
+
+Then run **Developer: Reload Window**.`,
+  'OpenAI Codex': `Add the marketplace (Codex CLI 0.125.0 or later), then run \`codex\`,
+open \`/plugins\`, and install **AudioDN**:
+
+\`\`\`bash
+codex plugin marketplace add audiodn/ai-plugin
+\`\`\``,
+};
+
+const WORKFLOWS = [
+  ['store-agent-audio', 'keep audio the agent generated or found, then play or preview it'],
+  ['add-audio-upload', 'add a secure upload flow (component or custom)'],
+  ['add-audio-playback', 'add playback, previews, or signed delivery'],
+  ['add-gated-previews', 'preview for everyone, full track after login or purchase'],
+  ['transcribe-audio', 'transcripts and timed captions'],
+  ['set-up-output-presets', 'formats, quality levels, and previews for every track'],
+  ['build-audio-site', 'a full upload-to-playback audio site'],
+  ['audit-audiodn-integration', 'check an existing integration for key leaks and wrong flows'],
+];
+
 function pluginReadme(listing, platform) {
-  const authNote =
-    `- Hosted MCP: connect \`https://mcp.audiodelivery.net/mcp\` and sign in with your AudioDN account via OAuth (no pasted API key).`
-    + `\n- Local stdio alternative: \`ADN_API_KEY\` with \`npx @audiodn/mcp\`.`;
+  const workflows = WORKFLOWS.map(([name, what]) =>
+    platform === 'OpenAI Codex' ? `- ${what}` : `- \`/audiodn:${name}\` — ${what}`,
+  ).join('\n');
+  const workflowIntro = platform === 'OpenAI Codex'
+    ? 'The `audiodn` skill covers these workflows (ask for them in plain language):'
+    : 'Slash commands:';
 
   return `# ${listing.displayName} plugin (${platform})
 
 ${listing.description}
+
+## Install
+
+${INSTALL[platform]}
+
+## What you get
+
+- The \`audiodn\` skill: when to use AudioDN, the secure upload and playback
+  sequences, output presets, gated previews, transcription, web components,
+  webhooks, and a project validator.
+- The hosted AudioDN MCP server (${listing.mcp.hostedUrl}): documentation tools
+  with no account, and live tools (store, play, presets, keys, embeds, usage)
+  after you sign in.
+
+${workflowIntro}
+
+${workflows}
+
+## Sign in
+
+The first live tool opens account.audiodelivery.net. Sign in (or start a trial),
+pick an organization, and Allow. That creates a revocable API key labeled
+\`MCP · …\` under Settings → API Keys; delete it to disconnect. Do not paste an
+API key into the hosted server — it is rejected. Local stdio
+(\`npx -y @audiodn/mcp\` with \`ADN_API_KEY\`) is the alternative.
 
 ## Security
 
 - Server API Access keys must not appear in browser or mobile code.
 - Client-side Player/Uploader keys only in documented scopes.
 - Secrets from environment variables or the platform credential mechanism.
-- Creating an upload session does not itself return the final upload URL for each track. Each track requires its own track-creation request.
 
-## MCP
-
-- Hosted (default): \`${listing.mcp.hostedUrl}\`
-- Registry: \`${listing.mcp.registryName}\`
-- Local stdio: \`npx -y @audiodn/mcp\` with \`ADN_API_KEY\`
-- Knowledge/doc tools work without a key on the hosted server; live API tools need a Bearer API Access key.
-${authNote}
-
-## Canonical resources
+## Links
 
 - Docs: ${listing.canonical.docs}
 - OpenAPI: ${listing.canonical.openapi}
 - AI guide: ${listing.canonical.forAiAgents}
+- Privacy: ${listing.canonical.privacy}
+- Terms: ${listing.canonical.terms}
 
 ## License
 
@@ -169,7 +227,7 @@ function buildClaude(listing) {
     repository: listing.repository,
     license: listing.license,
     keywords: listing.keywords,
-    logo: listing.logo,
+    privacyPolicyUrl: listing.canonical.privacy,
     // External MCP — install disabled until user opts in (Claude Code >= 2.1.154)
     defaultEnabled: false,
   });
@@ -217,7 +275,7 @@ function buildOpenai(listing) {
   copyDir(join(SRC, 'skills', 'audiodn'), join(out, 'skills', 'audiodn'));
   copyDir(ASSETS, join(out, 'assets'));
   writeJson(join(out, '.mcp.json'), mcpConfigOpenai(listing));
-  writeFileSync(join(out, 'README.md'), pluginReadme(listing, 'OpenAI / Codex'));
+  writeFileSync(join(out, 'README.md'), pluginReadme(listing, 'OpenAI Codex'));
   copyText(join(ROOT, 'LICENSE'), join(out, 'LICENSE'));
 }
 

@@ -20,7 +20,7 @@ an upload UI.
    (`adn_list_collections`, `adn_create_upload_session`, …).
 2. Locate the audio files on disk (path, filename, MIME/extension).
 3. Reuse an existing collection if the user has one; otherwise create one
-   (for example “Cursor agent audio”), or omit `collection_id` to use the
+   (for example “Agent audio”), or omit `collection_id` to use the
    default Library. Persist `collection_id`.
 
 ## Store each file

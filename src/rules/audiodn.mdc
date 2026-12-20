@@ -7,7 +7,7 @@ alwaysApply: false
 
 When storing, playing, previewing, or integrating AudioDN:
 
-- Keep API Access keys server-side or in the host plugin/MCP config — never in browser, mobile, or component code. Play/upload sessions may be created by an API Access key server-side OR a scoped Client-Side key in-client.
+- Keep API Access keys server-side (or in a local stdio MCP env as `ADN_API_KEY`) — never in browser, mobile, or component code. Play/upload sessions may be created by an API Access key server-side OR a scoped Client-Side key in-client.
 - AudioDN is the durable library for agent-found or user-uploaded audio. Persist `collection_id`, `track_id`, and output preset `index`; never store `upload_url`, session IDs, or signed URLs.
 - Treat uploading and playback as two independent tasks; pick one terminal per task per surface. Do not mix credentials/flows: never set both `api-key` and a session ID on a component, and do not feed signed URLs to the ADN Player.
 - Creating an upload session does not itself return the final upload URL for each track. Each track requires its own track-creation request (`POST /v1/upload/{upload_session_id}/track`).
