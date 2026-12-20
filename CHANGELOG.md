@@ -2,7 +2,7 @@
 
 ## 1.3.0
 
-- Skill aligned with MCP 0.10.0 and OpenAPI 1.6.1. New references:
+- Skill aligned with MCP 0.10.0 and OpenAPI 1.6.3. New references:
   `mcp.md` (OAuth/trial setup, intent → tool map, other languages, reporting,
   billing return URLs), `gated-playback.md` (preview for everyone, full after
   purchase; `adn_setup_gated_playback` and REST), `transcription.md`.
@@ -17,14 +17,16 @@
   `known-endpoints.json` stamped 1.6.0.
 - Evaluations cover hosted OAuth, gated playback, transcription, usage
   reports, theming, and a non-English prompt.
-- `validate:mcp` audits every `mcp/src/tools/*.ts` file (74 tools at 0.10.0);
+- `validate:mcp` audits every `mcp/src/tools/*.ts` file (75 tools at 0.10.0);
   `validate:openapi` checks the canonical output-preset, usage, webhook, and
   billing paths. Stamps record relative source paths only.
 - Installing in Cursor no longer asks for `ADN_API_KEY`: the hosted MCP
   signs in with OAuth and never read that variable. Local stdio users set the
   key in their own environment. The validator now rejects the variable.
 - Sync and audit stamps are rewritten only when their content changes, not on
-  every run. `known-endpoints.json` is stamped OpenAPI 1.6.1.
+  every run. `known-endpoints.json` is stamped OpenAPI 1.6.3.
+- Reprocess (`adn_reprocess_track`) and category backfill
+  (`apply_to_existing`) in the processing reference and the MCP intent map.
 
 ## 1.2.0
 

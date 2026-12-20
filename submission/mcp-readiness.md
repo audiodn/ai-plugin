@@ -3,7 +3,7 @@
 **Audited:** 2026-12-20  
 **Hosted URL:** `https://mcp.audiodelivery.net/mcp`  
 **Registry:** `net.audiodelivery/mcp`  
-**npm:** `@audiodn/mcp` (local source audited at 0.10.0, 74 tools)  
+**npm:** `@audiodn/mcp` (local source audited at 0.10.0, 75 tools)  
 **Script:** `node scripts/audit-mcp.mjs` (reads `mcp/src/tools/types.ts` and every `mcp/src/tools/*.ts` tool file)
 
 ## Transport / auth

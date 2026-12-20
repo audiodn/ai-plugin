@@ -25,8 +25,8 @@ server (`npx -y @audiodn/mcp`) with `ADN_API_KEY` set in their own environment.
   cost, and AI Credit spend.
 - Requests in English, French, Spanish, and German.
 
-**Checks in CI.** Every endpoint the skill names exists in OpenAPI 1.6.1; all
-74 MCP tools are inventoried with annotations; built bundles match `src/`.
+**Checks in CI.** Every endpoint the skill names exists in OpenAPI 1.6.3; all
+75 MCP tools are inventoried with annotations; built bundles match `src/`.
 
 Marketplace listings are **not** claimed approved in this release. Full history:
 [CHANGELOG.md](../CHANGELOG.md).

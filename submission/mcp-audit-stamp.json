@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-20T17:43:21.221Z",
+  "auditedAt": "2026-12-20T18:11:19.062Z",
   "mcpVersion": "0.10.0",
   "hostedUrl": "https://mcp.audiodelivery.net/mcp",
   "registryName": "net.audiodelivery/mcp",
@@ -48,7 +48,7 @@
       "openWorldHint": false
     }
   },
-  "toolCount": 74,
+  "toolCount": 75,
   "duplicateToolNames": [],
   "openaiBlockers": [],
   "tools": [
@@ -718,6 +718,17 @@
       "preset": "READ_ONLY",
       "kind": "api-read",
       "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_reprocess_track",
+      "file": "src/tools/workflows.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
       "openWorldHint": true,
       "destructiveHint": false,
       "missing": [],
