@@ -66,8 +66,8 @@ describe('ai-plugin', () => {
     assert.equal(man.author.name, 'Audio Delivery Network');
     assert.equal(man.logo, 'assets/logo.svg');
     assert.ok(existsSync(join(ROOT, 'dist', 'cursor', man.logo)));
-    assert.equal(man.variables?.properties?.ADN_API_KEY?.type, 'string');
-    assert.ok(!man.variables?.required?.includes('ADN_API_KEY'));
+    // Hosted MCP uses OAuth; the install flow must not ask for a key.
+    assert.equal(man.variables?.properties?.ADN_API_KEY, undefined);
     const svg = readFileSync(join(ROOT, 'assets', 'logo.svg'), 'utf8');
     assert.ok(svg.includes('AudioDN'));
     assert.ok(svg.includes('#2F654C'));

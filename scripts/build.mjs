@@ -145,7 +145,7 @@ function buildCursor(listing) {
     keywords: listing.keywords,
     logo: listing.logo,
     primaryColor: listing.primaryColor || listing.brandColor,
-    variables: listing.pluginVariables,
+    ...(listing.pluginVariables ? { variables: listing.pluginVariables } : {}),
   });
   copyDir(join(SRC, 'skills', 'audiodn'), join(out, 'skills', 'audiodn'));
   copyDir(join(SRC, 'commands'), join(out, 'commands'));

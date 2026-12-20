@@ -17,16 +17,6 @@
   "longDescription": "AudioDN (Audio Delivery Network) is hosted audio infrastructure. Add it to a Cursor bot or any app when you need a durable place to keep audio that agents come across — generated clips, downloads, voice notes, podcasts, UGC — then play, preview, and reuse those tracks. This plugin wires the hosted AudioDN MCP (knowledge tools without an account; live catalog/upload/playback tools after OAuth account login; pasted API Access keys are rejected), teaches the correct security boundaries and API sequence (upload session → per-track create → processing readiness → play session or signed delivery), and is the AudioDN plugin for AI coding tools, not a separate product.",
   "brandColor": "#2F654C",
   "primaryColor": "#2F654C",
-  "pluginVariables": {
-    "type": "object",
-    "properties": {
-      "ADN_API_KEY": {
-        "type": "string",
-        "title": "AudioDN API Access key",
-        "description": "Optional, for local stdio only (npx -y @audiodn/mcp). The hosted endpoint uses OAuth and rejects a pasted key. Mint a server-side API Access key at https://account.audiodelivery.net (Settings → API Keys). Never put this key in client or component code."
-      }
-    }
-  },
   "defaultPrompts": [
     "Store this audio in AudioDN so I can play and preview it later.",
     "Add AudioDN to this app as the place agents store, play, and preview audio.",
@@ -52,7 +42,11 @@
     "registryName": "net.audiodelivery/mcp",
     "hostedUrl": "https://mcp.audiodelivery.net/mcp",
     "npmPackage": "@audiodn/mcp",
-    "stdioCommand": ["npx", "-y", "@audiodn/mcp"]
+    "stdioCommand": [
+      "npx",
+      "-y",
+      "@audiodn/mcp"
+    ]
   },
   "canonical": {
     "website": "https://audiodelivery.net",

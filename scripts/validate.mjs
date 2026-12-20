@@ -190,12 +190,11 @@ for (const platform of ['cursor', 'claude', 'openai']) {
     if (!man.logo) fail('cursor: missing logo');
     if (!existsSync(join(base, man.logo))) fail(`cursor: logo file missing: ${man.logo}`);
     if (!man.primaryColor) fail('cursor: missing primaryColor');
-    const keyVar = man.variables?.properties?.ADN_API_KEY;
-    if (!keyVar || keyVar.type !== 'string') {
-      fail('cursor: plugin.json must declare optional ADN_API_KEY in variables');
-    }
-    if (Array.isArray(man.variables?.required) && man.variables.required.includes('ADN_API_KEY')) {
-      fail('cursor: ADN_API_KEY must be optional so knowledge tools work before a key is set');
+    // The hosted MCP signs in with OAuth and rejects pasted keys, and mcp.json
+    // never reads a variable, so asking for a key at install only confuses.
+    // Local stdio users set ADN_API_KEY in their own environment.
+    if (man.variables?.properties?.ADN_API_KEY) {
+      fail('cursor: plugin.json must not ask for ADN_API_KEY (hosted MCP uses OAuth)');
     }
   }
 

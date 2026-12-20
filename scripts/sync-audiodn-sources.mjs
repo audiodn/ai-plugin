@@ -11,10 +11,11 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStamp } from './lib/stamp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const local = process.argv.includes('--local');
-const writeStamp = process.argv.includes('--write-stamp') || true;
+const forceStamp = process.argv.includes('--write-stamp');
 
 const siblings = {
   // Prefer sibling monorepo layout (ai-plugin next to audiodn-mono).
@@ -90,22 +91,19 @@ report.openapi = {
 
 writeFileSync(join(ROOT, 'sync-review', 'REPORT.json'), `${JSON.stringify(report, null, 2)}\n`);
 
-if (writeStamp) {
-  mkdirSync(join(ROOT, 'submission'), { recursive: true });
-  writeFileSync(
-    join(ROOT, 'submission', 'sync-stamp.json'),
-    `${JSON.stringify(
-      {
-        retrievedAt: report.generatedAt,
-        mode: report.mode,
-        // Relative, so no machine-specific absolute path is committed.
-        openapiSource: /^https?:/.test(openapiSource) ? openapiSource : relative(ROOT, openapiSource),
-        openapiVersion: spec.info?.version,
-      },
-      null,
-      2,
-    )}\n`,
-  );
+// The stamp records which spec the skill was checked against. Rewrite it only
+// when that changes (or with --write-stamp), so a routine sync does not churn
+// the committed file with a new timestamp.
+{
+  const stampPath = join(ROOT, 'submission', 'sync-stamp.json');
+  const next = {
+    retrievedAt: report.generatedAt,
+    mode: report.mode,
+    // Relative, so no machine-specific absolute path is committed.
+    openapiSource: /^https?:/.test(openapiSource) ? openapiSource : relative(ROOT, openapiSource),
+    openapiVersion: spec.info?.version,
+  };
+  writeStamp(stampPath, next, { force: forceStamp });
 }
 
 console.log(JSON.stringify(report, null, 2));

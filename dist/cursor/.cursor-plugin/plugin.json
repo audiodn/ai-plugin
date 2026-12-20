@@ -20,15 +20,5 @@
     "cdn"
   ],
   "logo": "assets/logo.svg",
-  "primaryColor": "#2F654C",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "ADN_API_KEY": {
-        "type": "string",
-        "title": "AudioDN API Access key",
-        "description": "Optional, for local stdio only (npx -y @audiodn/mcp). The hosted endpoint uses OAuth and rejects a pasted key. Mint a server-side API Access key at https://account.audiodelivery.net (Settings → API Keys). Never put this key in client or component code."
-      }
-    }
-  }
+  "primaryColor": "#2F654C"
 }

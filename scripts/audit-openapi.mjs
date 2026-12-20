@@ -7,6 +7,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStamp } from './lib/stamp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -94,11 +95,7 @@ const meta = {
   title: spec.info?.title || null,
 };
 
-mkdirSync(join(ROOT, 'submission'), { recursive: true });
-writeFileSync(
-  join(ROOT, 'submission', 'openapi-audit-stamp.json'),
-  `${JSON.stringify(meta, null, 2)}\n`,
-);
+writeStamp(join(ROOT, 'submission', 'openapi-audit-stamp.json'), meta);
 
 if (errors.length) {
   for (const e of errors) console.error(`ERROR ${e}`);

@@ -11,7 +11,7 @@ This directory prepares AudioDN plugin marketplace submissions. **No marketplace
 | [mcp-readiness.md](./mcp-readiness.md) | Hosted MCP tool annotation audit |
 | [marketplace-copy.md](./marketplace-copy.md) | Shared listing copy |
 | [starter-prompts.md](./starter-prompts.md) | Starter prompts |
-| [release-notes.md](./release-notes.md) | Initial release notes |
+| [release-notes.md](./release-notes.md) | Notes for the version being submitted |
 | [source-audit.md](./source-audit.md) | Grounding audit |
 
 Generated stamps (from validate scripts): `openapi-audit-stamp.json`, `mcp-audit-stamp.json`, `sync-stamp.json`.

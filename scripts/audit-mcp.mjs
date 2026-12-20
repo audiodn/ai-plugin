@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStamp } from './lib/stamp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MCP_URL = 'https://mcp.audiodelivery.net/mcp';
@@ -144,11 +145,7 @@ const summary = {
   tools,
 };
 
-mkdirSync(join(ROOT, 'submission'), { recursive: true });
-writeFileSync(
-  join(ROOT, 'submission', 'mcp-audit-stamp.json'),
-  `${JSON.stringify(summary, null, 2)}\n`,
-);
+writeStamp(join(ROOT, 'submission', 'mcp-audit-stamp.json'), summary);
 
 console.log(
   `audit-mcp: inventoried ${tools.length} tools from ${toolFiles.length} files in mcp/src/tools (mcp ${mcpVersion ?? 'not found'})`,
