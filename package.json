@@ -1,6 +1,6 @@
 {
   "name": "@audiodn/ai-plugin",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "AudioDN plugin for Cursor, Claude Code, and Codex: store, play, and preview audio from agents, plus secure upload/playback skills and MCP.",
   "type": "module",
   "license": "MIT",

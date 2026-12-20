@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+
+- Add or change outputs on one track after upload: the skill and the
+  `set-up-output-presets` workflow cover `adn_change_track_output` ("make the
+  preview 65 seconds", exact `preview_start_seconds` / `preview_end_seconds`
+  windows), `adn_remove_track_output`, `replace`, and `wait`.
+- Webhooks reference: `track_file.updated`, `previous_kept`, `output`, and why
+  outputs added to a ready track report only on the Track File webhook.
+
 ## 1.4.0
 
 - Three new workflows (slash commands on Claude Code and Cursor, skill sections

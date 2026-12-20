@@ -24,6 +24,12 @@ Follow `skills/audiodn/references/processing-and-outputs.md`.
   `aac`/`mp3`/`ogg`/`opus`, `bitrate`, `is_stereo`) or `preview`
   (`preview_seconds`, or `preview_type: "percent"` with `preview_start_percent`).
 - **Only one track:** `adn_create_track_output` instead of an org preset.
+- **Change one track's output** ("make this track's preview 65 seconds",
+  "start it at 1:10 and end at 2:15", "re-encode hq at 192k"):
+  `adn_change_track_output` — only the named settings change, the track stays
+  playable, and it waits for the result. Undo with `adn_remove_track_output`
+  (back to the preset's version). To change it for every track, change the org
+  preset instead.
 
 New presets apply to new uploads. To also process the existing library, pass
 `apply_to_existing: true` (optionally with `collection_id`) — **confirm with
@@ -33,8 +39,11 @@ presets are never backfilled.
 ## Fix or regenerate
 
 `adn_reprocess_track { track_id }` reruns outputs that failed or never ran;
-pass `output_indexes` to rerun specific ones. Outputs overwrite their previous
-files.
+pass `output_indexes` to rerun specific ones, with their current settings. On a
+ready track the track stays ready; each output replaces its previous file only
+if it succeeds, and results arrive on the Track File webhook (not Track
+Processing). If the app's backend must react, suggest setting that webhook
+(`adn_set_webhooks`, `webhook_url_file`).
 
 ## Wording
 

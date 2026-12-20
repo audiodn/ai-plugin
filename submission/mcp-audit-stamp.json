@@ -1,6 +1,6 @@
 {
-  "auditedAt": "2026-12-20T18:11:19.062Z",
-  "mcpVersion": "0.10.0",
+  "auditedAt": "2026-12-20T21:22:52.285Z",
+  "mcpVersion": "0.11.0",
   "hostedUrl": "https://mcp.audiodelivery.net/mcp",
   "registryName": "net.audiodelivery/mcp",
   "npmPackage": "@audiodn/mcp",
@@ -48,7 +48,7 @@
       "openWorldHint": false
     }
   },
-  "toolCount": 75,
+  "toolCount": 77,
   "duplicateToolNames": [],
   "openaiBlockers": [],
   "tools": [
@@ -103,6 +103,17 @@
       "kind": "knowledge",
       "readOnlyHint": true,
       "openWorldHint": false,
+      "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_change_track_output",
+      "file": "src/tools/workflows.ts",
+      "preset": "WRITE",
+      "kind": "write",
+      "readOnlyHint": false,
+      "openWorldHint": true,
       "destructiveHint": false,
       "missing": [],
       "blocker": false
@@ -720,6 +731,17 @@
       "readOnlyHint": true,
       "openWorldHint": true,
       "destructiveHint": false,
+      "missing": [],
+      "blocker": false
+    },
+    {
+      "name": "adn_remove_track_output",
+      "file": "src/tools/workflows.ts",
+      "preset": "DESTRUCTIVE",
+      "kind": "destructive",
+      "readOnlyHint": false,
+      "openWorldHint": true,
+      "destructiveHint": true,
       "missing": [],
       "blocker": false
     },
