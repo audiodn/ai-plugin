@@ -16,15 +16,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Always-checked canonical hosts / resources.
 const BASE_URLS = [
-  'https://audiodeliverynetwork.com',
-  'https://audiodeliverynetwork.com/docs/',
-  'https://audiodeliverynetwork.com/for-ai-agents/',
-  'https://audiodeliverynetwork.com/openapi.json',
-  'https://audiodeliverynetwork.com/privacy',
-  'https://audiodeliverynetwork.com/terms',
+  'https://audiodelivery.net',
+  'https://audiodelivery.net/docs/',
+  'https://audiodelivery.net/for-ai-agents/',
+  'https://audiodelivery.net/openapi.json',
+  'https://audiodelivery.net/privacy',
+  'https://audiodelivery.net/terms',
   'https://api.audiodelivery.net',
   'https://mcp.audiodelivery.net/mcp',
-  'https://audiodeliverynetwork.com/logo.png',
+  'https://audiodelivery.net/logo.png',
   'https://registry.npmjs.org/@audiodn/mcp',
   'https://registry.npmjs.org/@audiodn/agent-kit',
 ];

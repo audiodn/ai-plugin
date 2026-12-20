@@ -34,4 +34,4 @@ track. Each track requires its own track-creation request.
 - Validate paths against OpenAPI.
 - Run project tests if present.
 - Run `node skills/audiodn/scripts/validate-audiodn-project.mjs .`
-- Report unresolved product decisions (collection IDs, variant indexes, webhooks) instead of inventing them.
+- Report unresolved product decisions (collection IDs, output preset indexes, webhooks) instead of inventing them.

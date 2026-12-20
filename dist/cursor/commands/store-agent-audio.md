@@ -46,11 +46,11 @@ track. Each track requires its own track-creation request.
 Pick what the user asked for — they can mix these:
 
 - **Preview / play now:** `adn_create_play_session` (`scope: track`) and hand
-  back time-gated variant URLs. Do not persist signed URLs.
-- **Keep in the app:** save `collection_id` + `track_id` (and variant `index`
+  back time-gated output URLs. Do not persist signed URLs.
+- **Keep in the app:** save `collection_id` + `track_id` (and output preset `index`
   values) in the project; later playback uses a play session or
   `<audiodn-player>` with a Client-Side Player key or server-minted session.
-- **Share a clip:** wait for readiness, then a preview variant or a
+- **Share a clip:** wait for readiness, then a preview output or a
   server-signed delivery URL (`skills/audiodn/references/playback-and-delivery.md`).
 
 Never put the API Access key in client or component code. Never set both
@@ -59,4 +59,5 @@ Never put the API Access key in client or component code. Never set both
 ## After
 
 Report collection/track IDs, readiness, and how to play or preview. Do not
-invent variant indexes — list org variants with MCP or OpenAPI first.
+invent output preset indexes — list the org's presets with MCP
+(`adn_list_output_presets`) or OpenAPI first.

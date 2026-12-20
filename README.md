@@ -52,7 +52,7 @@ Creating an upload session does not itself return the final upload URL for each 
 - Client Player/Uploader keys only in documented scopes
 - Secrets from env / platform credential stores
 - Do not log Authorization headers or API keys
-- Verify unfamiliar calls against [OpenAPI](https://audiodeliverynetwork.com/openapi.json)
+- Verify unfamiliar calls against [OpenAPI](https://audiodelivery.net/openapi.json)
 
 ## Install on Cursor
 

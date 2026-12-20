@@ -20,9 +20,9 @@ Hosted audio library for coding agents: store, play, and preview audio, plus Aud
 
 ## Canonical resources
 
-- Docs: https://audiodeliverynetwork.com/docs/
-- OpenAPI: https://audiodeliverynetwork.com/openapi.json
-- AI guide: https://audiodeliverynetwork.com/for-ai-agents/
+- Docs: https://audiodelivery.net/docs/
+- OpenAPI: https://audiodelivery.net/openapi.json
+- AI guide: https://audiodelivery.net/for-ai-agents/
 
 ## License
 

@@ -1,12 +1,12 @@
 {
   "name": "audiodn",
   "displayName": "AudioDN",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "author": {
     "name": "Audio Delivery Network",
     "url": "https://github.com/audiodn"
   },
-  "homepage": "https://audiodeliverynetwork.com",
+  "homepage": "https://audiodelivery.net",
   "repository": "https://github.com/audiodn/ai-plugin",
   "license": "MIT",
   "logo": "assets/logo.svg",
@@ -55,14 +55,14 @@
     "stdioCommand": ["npx", "-y", "@audiodn/mcp"]
   },
   "canonical": {
-    "website": "https://audiodeliverynetwork.com",
-    "docs": "https://audiodeliverynetwork.com/docs/",
-    "forAiAgents": "https://audiodeliverynetwork.com/for-ai-agents/",
-    "openapi": "https://audiodeliverynetwork.com/openapi.json",
+    "website": "https://audiodelivery.net",
+    "docs": "https://audiodelivery.net/docs/",
+    "forAiAgents": "https://audiodelivery.net/for-ai-agents/",
+    "openapi": "https://audiodelivery.net/openapi.json",
     "apiOrigin": "https://api.audiodelivery.net",
-    "privacy": "https://audiodeliverynetwork.com/privacy",
-    "terms": "https://audiodeliverynetwork.com/terms",
-    "support": "https://audiodeliverynetwork.com/for-ai-agents/",
+    "privacy": "https://audiodelivery.net/privacy",
+    "terms": "https://audiodelivery.net/terms",
+    "support": "https://audiodelivery.net/for-ai-agents/",
     "account": "https://account.audiodelivery.net"
   }
 }

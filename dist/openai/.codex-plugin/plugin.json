@@ -6,7 +6,7 @@
     "name": "Audio Delivery Network",
     "url": "https://github.com/audiodn"
   },
-  "homepage": "https://audiodeliverynetwork.com",
+  "homepage": "https://audiodelivery.net",
   "repository": "https://github.com/audiodn/ai-plugin",
   "license": "MIT",
   "keywords": [
@@ -30,9 +30,9 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://audiodeliverynetwork.com",
-    "privacyPolicyURL": "https://audiodeliverynetwork.com/privacy",
-    "termsOfServiceURL": "https://audiodeliverynetwork.com/terms",
+    "websiteURL": "https://audiodelivery.net",
+    "privacyPolicyURL": "https://audiodelivery.net/privacy",
+    "termsOfServiceURL": "https://audiodelivery.net/terms",
     "defaultPrompt": [
       "Store this audio in AudioDN so I can play and preview it later.",
       "Add AudioDN to this app as the place agents store, play, and preview audio.",

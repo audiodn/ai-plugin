@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email security concerns related to this plugin repository to the AudioDN team via the contacts on https://audiodeliverynetwork.com or open a private security advisory on https://github.com/audiodn/ai-plugin if enabled.
+Email security concerns related to this plugin repository to the AudioDN team via the contacts on https://audiodelivery.net or open a private security advisory on https://github.com/audiodn/ai-plugin if enabled.
 
 Do not include production API keys in GitHub issues.
 

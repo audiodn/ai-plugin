@@ -87,7 +87,7 @@ describe('validate-audiodn-project: existing rules still hold', () => {
   it('does not warn on the canonical docs host', () => {
     const res = validateProject({
       'server/api.js':
-        "const docs = 'https://audiodeliverynetwork.com/docs/integration';\n",
+        "const docs = 'https://audiodelivery.net/docs/integration';\n",
     });
     assert.ok(!rules(res).includes('obsolete-doc-url'));
   });

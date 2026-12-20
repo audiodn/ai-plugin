@@ -18,19 +18,19 @@ Developer Tools
 
 ## Website URL
 
-https://audiodeliverynetwork.com
+https://audiodelivery.net
 
 ## Support URL
 
-https://audiodeliverynetwork.com/for-ai-agents/
+https://audiodelivery.net/for-ai-agents/
 
 ## Privacy-policy URL
 
-https://audiodeliverynetwork.com/privacy
+https://audiodelivery.net/privacy
 
 ## Terms URL
 
-https://audiodeliverynetwork.com/terms
+https://audiodelivery.net/terms
 
 ## Logo
 
@@ -47,7 +47,7 @@ The hosted MCP server uses OAuth 2.1 (authorization code + PKCE) so the client s
 
 ## Data-handling explanation
 
-When authenticated, live tools call the AudioDN REST API (`https://api.audiodelivery.net`) on behalf of the key’s organization (creators, collections, tracks, upload/play sessions). Knowledge tools read bundled/public documentation and OpenAPI. AudioDN’s privacy policy applies to audio and account data: https://audiodeliverynetwork.com/privacy. This plugin does not embed custom ChatGPT UI resources.
+When authenticated, live tools call the AudioDN REST API (`https://api.audiodelivery.net`) on behalf of the key’s organization (creators, collections, tracks, upload/play sessions). Knowledge tools read bundled/public documentation and OpenAPI. AudioDN’s privacy policy applies to audio and account data: https://audiodelivery.net/privacy. This plugin does not embed custom ChatGPT UI resources.
 
 ## Proposed country availability
 

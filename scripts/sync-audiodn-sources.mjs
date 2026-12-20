@@ -65,7 +65,7 @@ if (local && existsSync(join(siblings.www, 'public', 'openapi.json'))) {
   cpSync(openapiSource, join(ROOT, 'sync-review', 'openapi.json'));
   report.actions.push(`Copied local OpenAPI to sync-review/openapi.json`);
 } else {
-  const url = 'https://audiodeliverynetwork.com/openapi.json';
+  const url = 'https://audiodelivery.net/openapi.json';
   const text = await fetchText(url);
   writeFileSync(join(ROOT, 'sync-review', 'openapi.json'), text);
   openapiSource = url;

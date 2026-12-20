@@ -40,16 +40,16 @@ audio, upload, playback, preview, transcoding, streaming, podcast, music, mcp, a
 
 ## Website
 
-https://audiodeliverynetwork.com
+https://audiodelivery.net
 
 ## Support
 
-https://audiodeliverynetwork.com/for-ai-agents/
+https://audiodelivery.net/for-ai-agents/
 
 ## Privacy
 
-https://audiodeliverynetwork.com/privacy
+https://audiodelivery.net/privacy
 
 ## Terms
 
-https://audiodeliverynetwork.com/terms
+https://audiodelivery.net/terms

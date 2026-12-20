@@ -30,4 +30,4 @@ Follow `skills/audiodn/references/playback-and-delivery.md` and
 - Validate endpoints and methods against OpenAPI.
 - Run tests if present.
 - Run the AudioDN validator script.
-- Flag missing product choices (variant indexes, downloadability, TTL) clearly.
+- Flag missing product choices (output preset indexes, downloadability, TTL) clearly.

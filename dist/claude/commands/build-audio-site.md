@@ -19,9 +19,9 @@ description: Scaffold or extend a site that stores, plays, and previews audio wi
 4. Add playback via play session, signed delivery, or components, keeping one terminal per surface.
 5. Link to canonical docs rather than pasting large doc sections.
 
-Do not claim loudness/LUFS normalization. Describe format standardization via variants.
+Do not claim loudness/LUFS normalization. Describe format standardization via output presets.
 
 ## After editing
 
 - Run validator and project tests.
-- List remaining product decisions (org setup, variants, webhooks, pricing assumptions).
+- List remaining product decisions (org setup, output presets, webhooks, pricing assumptions).

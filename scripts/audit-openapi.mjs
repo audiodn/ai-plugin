@@ -2,7 +2,7 @@
 /**
  * Assert skill-documented API paths/methods exist in OpenAPI.
  * Local mode: ADN_OPENAPI_PATH or ../www/public/openapi.json
- * Standalone: https://audiodeliverynetwork.com/openapi.json
+ * Standalone: https://audiodelivery.net/openapi.json
  */
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -41,7 +41,7 @@ async function loadOpenApi() {
     }
   }
 
-  const url = process.env.ADN_OPENAPI_URL || 'https://audiodeliverynetwork.com/openapi.json';
+  const url = process.env.ADN_OPENAPI_URL || 'https://audiodelivery.net/openapi.json';
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch OpenAPI ${url}: ${res.status}`);
   return { source: url, spec: await res.json() };
